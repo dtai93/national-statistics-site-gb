@@ -48,7 +48,7 @@ export async function render(root, route) {
     <div class="chips" role="group" aria-label="Countries">${chips}</div>
     <p>${esc(meta.definition)} Unit: ${esc(meta.unit)}.</p>
     <div class="split">
-      <figure class="panel"><figcaption><strong>Over time</strong></figcaption>${lineChart(lines, { highlightLast: true })}${sourceNote(meta.source, meta.source_url)}</figure>
+      <figure class="panel"><figcaption><strong>Over time</strong></figcaption><div class="legend">${lines.map((s) => `<span><i class="swatch" style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>${lineChart(lines, { highlightLast: true })}<p class="srcnote">Lines join published years only. They do not fill a missing year.</p>${sourceNote(meta.source, meta.source_url)}</figure>
       <figure class="panel"><figcaption><strong>Latest published year</strong></figcaption>${barChart(latest, { padL: 110, width: 480 })}${sourceNote(meta.source, meta.source_url)}<p class="srcnote">Each bar uses that country's newest year in this pull. A dash in the table is a year the source did not publish.</p></figure>
     </div>
     <section class="panel" style="margin-top:8px"><h2>All published years</h2><table class="data">${head}${body}</table></section>

@@ -24,36 +24,31 @@ export function lineChart(series, opts = {}) {
     svg += `<text class="tick" x="${xOf(yr).toFixed(1)}" y="${h - 8}" text-anchor="middle">${yr}</text>`;
   });
   svg += `<line class="axis" x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${h - pad.b}"/>`;
-  series.forEach((s) => { svg += drawSeries(s, xOf, yOf, opts.highlightLast); });
+  series.forEach((s) => { svg += drawSeries(s, xOf, yOf, opts.highlightLast, w, series.length); });
   svg += `</svg>`;
   return svg;
 }
 
-function drawSeries(s, xOf, yOf, highlight) {
+function drawSeries(s, xOf, yOf, highlight, w, seriesCount) {
   const pts = s.points.filter((p) => Number.isFinite(p[1]));
   let out = "";
-  let seg = [];
-  const flush = () => {
-    if (seg.length > 1) {
-      const d = seg.map((p, i) => (i ? "L" : "M") + xOf(p[0]).toFixed(1) + " " + yOf(p[1]).toFixed(1)).join(" ");
-      out += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.2"/>`;
-    }
-    seg = [];
-  };
-  pts.forEach((p, i) => {
-    if (i > 0 && p[0] - pts[i - 1][0] > 1) flush();
-    seg.push(p);
-  });
-  flush();
+  if (pts.length > 1) {
+    const d = pts.map((p, i) => (i ? "L" : "M") + xOf(p[0]).toFixed(1) + " " + yOf(p[1]).toFixed(1)).join(" ");
+    out += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.2"/>`;
+  }
   pts.forEach((p) => {
     out += `<circle cx="${xOf(p[0]).toFixed(1)}" cy="${yOf(p[1]).toFixed(1)}" r="6" fill="transparent"><title>${esc(s.name)} ${p[0]}: ${p[1]}</title></circle>`;
   });
   if (highlight && pts.length) {
     const last = pts[pts.length - 1];
-    const x = xOf(last[0]).toFixed(1);
-    const y = yOf(last[1]).toFixed(1);
+    const xNum = xOf(last[0]);
+    const yNum = yOf(last[1]);
+    const x = xNum.toFixed(1);
+    const y = yNum.toFixed(1);
+    const below = yNum < 28;
+    const anchor = xNum > w - 70 ? "end" : "middle";
     out += `<circle cx="${x}" cy="${y}" r="4.5" fill="${s.color}" stroke="#fffdf8" stroke-width="1.5"/>`;
-    out += `<text class="last" x="${x}" y="${(yOf(last[1]) - 8).toFixed(1)}" text-anchor="middle">${esc(last[1])}</text>`;
+    if (seriesCount < 2) out += `<text class="last" x="${x}" y="${(below ? yNum + 15 : yNum - 8).toFixed(1)}" text-anchor="${anchor}">${esc(fmtTick(last[1]))}</text>`;
   }
   return out;
 }

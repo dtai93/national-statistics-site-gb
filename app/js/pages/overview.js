@@ -29,7 +29,7 @@ export async function render(root) {
   const gMeta = META["gdp-growth"];
   const pMeta = META["gdp-per-capita"];
   const cards = IDS.map((id) => figureCard(cardFrom(META[id], ALL[id].VNM))).join("");
-  const growth = lineChart([{ name: "GDP growth", color: "#9b1c1c", points: ECON["gdp-growth"].VNM }], { highlightLast: true, height: 206 });
+  const growth = lineChart([{ name: "GDP growth", color: "#9b1c1c", points: ECON["gdp-growth"].VNM }], { highlightLast: true, height: 236 });
   const peers = Object.keys(COLORS).map((iso) => {
     const last = ECON["gdp-per-capita"][iso].slice(-1)[0];
     return { label: countryName(iso), value: last[1], color: COLORS[iso], text: formatValue(last[1], "current US$", 0) };
@@ -42,7 +42,7 @@ export async function render(root) {
       <h1>Viet Nam: ${esc(nsoPop.value)} million people, GDP ${esc(formatValue(gdp[1], "current US$"))} in ${gdp[0]}, growth ${esc(nsoGrowth.value)}%.</h1>
       <p class="hero-src">Average population ${esc(nsoPop.value)} million and GDP growth ${esc(nsoGrowth.value)}%: ${esc(nsoPop.source)}, ${esc(nsoPop.year)}. GDP ${esc(formatValue(gdp[1], "current US$"))}: ${esc(META.gdp.source)}, ${gdp[0]}. NSO GDP per capita ${esc(formatValue(nsoPpc.value, "USD"))}; World Bank ${esc(formatValue(ppc[1], "current US$", 0))} in ${ppc[0]}.</p>
     </header>
-    <div class="kpi-grid">${cards}</div>
+    <div class="kpi-grid kpi-6">${cards}</div>
     <div class="split">
       <figure class="panel"><figcaption><strong>GDP growth, constant prices</strong></figcaption>${growth}${sourceNote(gMeta.source, gMeta.source_url)}<p class="srcnote">${ECON["gdp-growth"].VNM[0][0]}–${ECON["gdp-growth"].VNM.slice(-1)[0][0]}. Latest year marked.</p></figure>
       <figure class="panel"><figcaption><strong>Viet Nam vs ASEAN peers</strong></figcaption>${bars}${sourceNote(pMeta.source, pMeta.source_url)}<p class="srcnote">GDP per capita, latest year published for each country (2025 in this pull).</p></figure>

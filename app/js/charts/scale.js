@@ -32,9 +32,10 @@ export function fmtTick(v) {
   const a = Math.abs(v);
   if (a >= 1e12) return (v / 1e12).toFixed(1) + "tn";
   if (a >= 1e9) return (v / 1e9).toFixed(1) + "bn";
-  if (a >= 1e6) return (v / 1e6).toFixed(0) + "m";
+  if (a >= 1e6) return trim((v / 1e6).toFixed(1)) + "m";
   if (a >= 100) return Math.round(v).toString();
-  return trim(v.toFixed(1));
+  const places = a >= 10 ? 1 : 2;
+  return trim(v.toFixed(places));
 }
 
 export function esc(s) {
@@ -50,5 +51,6 @@ function nice(step) {
 }
 
 function trim(s) {
-  return s.replace(/\.0$/, "");
+  if (!s.includes(".")) return s;
+  return s.replace(/0+$/, "").replace(/\.$/, "");
 }

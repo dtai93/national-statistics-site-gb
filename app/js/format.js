@@ -34,7 +34,9 @@ export function formatChange(curr, prev, prevYear, unit) {
   const sign = diff > 0 ? "+" : "";
   const share = unit === "%" || (typeof unit === "string" && unit.includes("%")) || unit === "index";
   if (share || unit === "years" || unit === "births per woman") {
-    return sign + trimZeros(diff.toFixed(2)) + " vs " + prevYear;
+    const shown = trimZeros(diff.toFixed(2));
+    if (shown === "0" || shown === "-0") return "unchanged vs " + prevYear;
+    return sign + shown + " vs " + prevYear;
   }
   if (prev === 0) return "Prior value was 0 (" + prevYear + ")";
   const pct = (diff / Math.abs(prev)) * 100;

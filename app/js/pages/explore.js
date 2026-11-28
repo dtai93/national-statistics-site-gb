@@ -39,8 +39,8 @@ export async function render(root, route) {
         <p>${esc(meta.definition)}</p>
         <p>Unit: ${esc(meta.unit)}. Viet Nam series ${esc(yearSpan(points))}.</p>
         <div class="tools"><span class="seg">${viewChips}</span> <a id="csv" href="${csvUrl}" download="${esc(meta.id)}.csv">Download CSV</a></div>
-        ${visual}
         ${sourceNote(meta.source, meta.source_url)}
+        ${visual}
       </section>
     </div>
   </article>`;
