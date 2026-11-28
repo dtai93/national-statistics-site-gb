@@ -6,7 +6,7 @@ export function lineChart(series, opts = {}) {
   const w = opts.width || 680;
   const h = opts.height || 228;
   const money = opts.unit === "current US$" || opts.unit === "USD" || opts.unit === "US$" || opts.unit === "current international $";
-  const pad = { l: money ? 78 : 46, r: 16, t: opts.callouts ? 22 : 16, b: 26 };
+  const pad = { l: money ? 78 : 46, r: 18, t: opts.callouts || opts.highlightLast ? 20 : 14, b: 24 };
   const iw = w - pad.l - pad.r;
   const ih = h - pad.t - pad.b;
   const { min, max } = extent(points.map((p) => p[1]));
@@ -26,13 +26,13 @@ export function lineChart(series, opts = {}) {
     svg += `<text class="tick" x="${xOf(yr).toFixed(1)}" y="${h - 8}" text-anchor="middle">${yr}</text>`;
   });
   svg += `<line class="axis" x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${h - pad.b}"/>`;
-  series.forEach((s) => { svg += drawSeries(s, xOf, yOf, opts, w, series.length); });
-  svg += drawCallouts(series, opts, xOf, yOf);
+  series.forEach((s) => { svg += drawSeries(s, xOf, yOf, opts, w, h, pad, series.length); });
+  svg += drawCallouts(series, opts, xOf, yOf, w, h, pad);
   svg += `</svg>`;
   return svg;
 }
 
-function drawSeries(s, xOf, yOf, opts, w, seriesCount) {
+function drawSeries(s, xOf, yOf, opts, w, h, pad, seriesCount) {
   const pts = s.points.filter((p) => Number.isFinite(p[1]));
   let out = "";
   if (pts.length > 1) {
@@ -46,16 +46,15 @@ function drawSeries(s, xOf, yOf, opts, w, seriesCount) {
     const last = pts[pts.length - 1];
     const xNum = xOf(last[0]);
     const yNum = yOf(last[1]);
-    const below = yNum < 32;
-    const anchor = xNum > w - 78 ? "end" : "middle";
     const text = opts.yearLabel ? last[0] + " " + axisText(last[1], opts.unit) : axisText(last[1], opts.unit);
+    const spot = placeLabel(xNum, yNum, w, h, pad);
     out += `<circle cx="${xNum.toFixed(1)}" cy="${yNum.toFixed(1)}" r="4.5" fill="${s.color}" stroke="#fffdf8" stroke-width="1.5"/>`;
-    out += `<text class="last" x="${xNum.toFixed(1)}" y="${(below ? yNum + 14 : yNum - 8).toFixed(1)}" text-anchor="${anchor}">${esc(text)}</text>`;
+    out += `<text class="last" x="${spot.tx.toFixed(1)}" y="${spot.ty.toFixed(1)}" text-anchor="${spot.anchor}">${esc(text)}</text>`;
   }
   return out;
 }
 
-function drawCallouts(series, opts, xOf, yOf) {
+function drawCallouts(series, opts, xOf, yOf, w, h, pad) {
   if (!opts.callouts || series.length !== 1) return "";
   let out = "";
   opts.callouts.forEach((year) => {
@@ -63,11 +62,29 @@ function drawCallouts(series, opts, xOf, yOf) {
     if (!hit) return;
     const x = xOf(hit[0]);
     const y = yOf(hit[1]);
-    const below = y < 34;
+    const spot = placeLabel(x, y, w, h, pad, "left");
     out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${series[0].color}"/>`;
-    out += `<text class="call" x="${x.toFixed(1)}" y="${(below ? y + 14 : y - 8).toFixed(1)}" text-anchor="middle">${esc(hit[0] + " " + axisText(hit[1], opts.unit))}</text>`;
+    out += `<text class="call" x="${spot.tx.toFixed(1)}" y="${spot.ty.toFixed(1)}" text-anchor="${spot.anchor}">${esc(hit[0] + " " + axisText(hit[1], opts.unit))}</text>`;
   });
   return out;
+}
+
+function placeLabel(x, y, w, h, pad, prefer) {
+  const gap = 16;
+  const above = y - gap;
+  const ty = above >= 13 ? above : Math.min(h - pad.b - 2, y + gap + 3);
+  let tx = x - 10;
+  let anchor = "end";
+  if (prefer !== "left" && x < w * 0.55) {
+    tx = x + 10;
+    anchor = "start";
+  }
+  if (tx < pad.l + 2) {
+    tx = Math.min(w - pad.r, x + 10);
+    anchor = "start";
+  }
+  if (anchor === "end" && tx > w - 4) tx = w - 4;
+  return { tx, ty, anchor };
 }
 
 export function axisText(v, unit) {

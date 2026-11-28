@@ -53,12 +53,12 @@ export async function render(root) {
     return figureCard(card);
   }).join("");
   const gPts = ECON["gdp-growth"].VNM;
-  const growth = lineChart([{ name: "GDP growth", color: "#9b1c1c", points: gPts }], { highlightLast: true, yearLabel: true, callouts: [2020], unit: "%", width: 780, height: 92 });
+  const growth = lineChart([{ name: "GDP growth", color: "#9b1c1c", points: gPts }], { highlightLast: true, yearLabel: true, callouts: [2020], unit: "%", width: 740, height: 210 });
   const peers = Object.keys(COLORS).map((iso) => {
     const last = ECON["gdp-per-capita"][iso].slice(-1)[0];
     return { label: countryName(iso), value: last[1], color: COLORS[iso], text: formatValue(last[1], "current US$", 0) };
   }).sort((a, b) => b.value - a.value);
-  const bars = barChart(peers, { padL: 102, width: 480, rowH: 18, unit: "US$" });
+  const bars = barChart(peers, { padL: 102, width: 480, rowH: 30, unit: "US$" });
   const peerYear = ECON["gdp-per-capita"].VNM.slice(-1)[0][0];
   const releases = releaseTable();
   root.innerHTML = `<article class="page cover">
