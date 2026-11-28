@@ -17,10 +17,10 @@ import { formatValue, countryName } from "../format.js";
 
 const ALL = Object.assign({}, PEOPLE, ECON, WORK, TRADE, SOC, ENV);
 const META = metaMap(INDICATORS);
-const IDS = ["population", "life-expectancy", "gdp", "gdp-growth", "gdp-per-capita", "inflation", "unemployment", "exports-share", "internet-users", "forest-area", "poverty-3usd", "electricity-access"];
-const SHORT = { "exports-share": "Exports", "life-expectancy": "Life expectancy", "electricity-access": "Electricity access", "internet-users": "Internet users", "poverty-3usd": "Poverty, $3 a day", "forest-area": "Forest area", inflation: "Inflation" };
+const IDS = ["population", "gdp", "gdp-growth", "gdp-per-capita", "inflation", "exports-share"];
+const SHORT = { "exports-share": "Exports", inflation: "Inflation" };
 const COLORS = { VNM: "#9b1c1c", THA: "#0e6e66", IDN: "#c45378", PHL: "#1d6a9a", MYS: "#8a5a12", KHM: "#3f5c6b" };
-const METHOD = "NSO and the World Bank WDI publish different 2025 values for population and GDP per capita because each office uses its own methods. Both are shown, each with its source.";
+const METHOD = "NSO and World Bank WDI use different methods, so their 2025 population and GDP per capita differ. Both are shown, each with its source.";
 
 export async function render(root) {
   const nsoPop = HEADLINES.find((h) => h.id === "population-2025");
@@ -41,19 +41,19 @@ export async function render(root) {
     if (SHORT[id]) card.label = SHORT[id];
     return figureCard(card);
   }).join("");
-  const growth = lineChart([{ name: "GDP growth", color: "#9b1c1c", points: ECON["gdp-growth"].VNM }], { highlightLast: true, width: 780, height: 150 });
+  const growth = lineChart([{ name: "GDP growth", color: "#9b1c1c", points: ECON["gdp-growth"].VNM }], { highlightLast: true, width: 780, height: 118 });
   const peers = Object.keys(COLORS).map((iso) => {
     const last = ECON["gdp-per-capita"][iso].slice(-1)[0];
     return { label: countryName(iso), value: last[1], color: COLORS[iso], text: formatValue(last[1], "current US$", 0) };
   }).sort((a, b) => b.value - a.value);
-  const bars = barChart(peers, { padL: 102, width: 480, rowH: 22 });
-  const releases = RELEASES.map((r) => `<div class="release"><a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.label)}</a><span>${esc(releaseValue(r))}</span><span>${esc(r.period)} · ${esc(r.released)}</span></div>`).join("");
+  const bars = barChart(peers, { padL: 102, width: 480, rowH: 18 });
+  const releases = releaseTable();
   root.innerHTML = `<article class="page">
     <header class="hero">
       <p class="kicker">National statistics desk</p>
       <h1>Viet Nam in 2025: ${esc(nsoPop.value)} million people, GDP growth ${esc(nsoGrowth.value)}%.</h1>
       <p class="hero-src">${esc(nsoPop.source)}, full year ${esc(nsoPop.year)}, issued ${esc(popRel.released)}. <a href="${esc(nsoGrowth.source_url)}" target="_blank" rel="noopener">Socio-economic situation in the fourth quarter and 2025</a>.</p>
-      <p class="method">${esc(METHOD)}</p>
+      <p class="method">${METHOD}</p>
     </header>
     <section class="band">
       <h2>Latest official figures — National Statistics Office of Viet Nam</h2>
@@ -67,7 +67,7 @@ export async function render(root) {
       <figure class="panel"><figcaption><strong>GDP growth, constant prices</strong></figcaption>${growth}${sourceNote(gMeta.source, gMeta.source_url)}<p class="srcnote">${ECON["gdp-growth"].VNM[0][0]}–${ECON["gdp-growth"].VNM.slice(-1)[0][0]}. Latest year marked.</p></figure>
       <figure class="panel"><figcaption><strong>Viet Nam vs ASEAN peers</strong></figcaption>${bars}${sourceNote(pMeta.source, pMeta.source_url)}<p class="srcnote">GDP per capita, latest year published for each country (2025 in this pull).</p></figure>
     </div>
-    <section class="panel releases-panel"><h2>Latest national releases</h2><div class="releases">${releases}</div></section>
+    <section class="panel releases-panel"><h2>Latest national releases</h2>${releases}</section>
   </article>`;
 }
 
@@ -82,9 +82,32 @@ function officialCard(r) {
   return `<article class="fig official">
     <header><h3>${esc(label)}</h3></header>
     <p class="val">${esc(releaseValue(r))}</p>
-    <p class="src">${esc(r.period)} · issued ${esc(r.released)}</p>
-    <p class="src"><a href="${esc(r.source_url)}" target="_blank" rel="noopener">NSO Viet Nam</a></p>
+    <p class="src">${esc(shortPeriod(r.period))}</p>
+    <p class="src">Issued ${esc(r.released)} · <a href="${esc(r.source_url)}" target="_blank" rel="noopener">NSO Viet Nam</a></p>
   </article>`;
+}
+
+function releaseTable() {
+  const shown = new Set(["GDP growth|2026, nine months", "Average CPI|2026, ten months", "Exports of goods|2026, ten months", "Imports of goods|2026, ten months", "Disbursed FDI|2026, ten months", "Average population|2025"]);
+  const full = RELEASES.filter((r) => r.period === "2025" && !shown.has(r.label + "|" + r.period));
+  const ytd = RELEASES.filter((r) => r.period !== "2025" && !shown.has(r.label + "|" + r.period));
+  const note = ytd.length ? "" : `<tr class="group"><td colspan="5">2026 year to date — official row above</td></tr>`;
+  return `<table class="rel">
+    <thead><tr><th>Indicator</th><th class="num">Value</th><th>Period</th><th>Issued</th><th>Source</th></tr></thead>
+    <tbody>${groupRows("2025 full year", full)}${ytd.length ? groupRows("2026 year to date", ytd) : note}</tbody>
+  </table>`;
+}
+
+function groupRows(title, rows) {
+  const head = `<tr class="group"><td colspan="5">${esc(title)}</td></tr>`;
+  return head + rows.map((r) => `<tr><td>${esc(r.label)}</td><td class="num">${esc(releaseValue(r))}</td><td>${esc(r.period)}</td><td>${esc(r.released)}</td><td><a href="${esc(r.source_url)}" target="_blank" rel="noopener">NSO Viet Nam</a></td></tr>`).join("");
+}
+
+function shortPeriod(period) {
+  if (period === "2026, nine months") return "9 months of 2026";
+  if (period === "2026, ten months") return "10 months of 2026";
+  if (period === "2025") return "Full year 2025";
+  return period;
 }
 
 function releaseValue(r) {
