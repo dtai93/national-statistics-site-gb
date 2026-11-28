@@ -44,7 +44,7 @@ export function renderTopic(root, route, model) {
     return `<a class="chip${on}" href="${href(route.path, { from: value })}">${label}</a>`;
   }).join("");
   const cards = model.cards.filter(Boolean).map(figureCard).join("");
-  const about = model.about ? `<section class="about"><h2>About these figures</h2><p>${esc(model.about)}</p>${model.csv || ""}</section>` : "";
+  const about = model.about ? `<section class="about"><div class="about-head"><h2>About these figures</h2>${model.csv || ""}</div><p>${esc(model.about)}</p></section>` : "";
   const charts = model.charts.map((chart) => `<figure class="panel">
       <figcaption><strong>${esc(chart.title)}</strong><span class="cap">${esc(chart.unit || "")} | ${esc(chart.years)} | <a href="${esc(chart.url)}" target="_blank" rel="noopener">${esc(shortSource(chart.source))}</a></span></figcaption>
       ${chart.legend || ""}

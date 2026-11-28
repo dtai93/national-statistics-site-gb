@@ -15,7 +15,6 @@ const SHORT = {
   "Imports of goods and services": "Imports",
   "Foreign direct investment, net inflows": "FDI, net inflows",
   "Life expectancy at birth": "Life expectancy",
-  "Inflation, consumer prices": "Inflation",
   "Labour force participation": "Labour force rate",
   "Female labour force participation": "Female labour force",
   "Poverty at $3.00 a day": "Poverty, $3 a day",

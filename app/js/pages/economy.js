@@ -36,12 +36,12 @@ export async function render(root, route) {
     title: "Output, growth and prices",
     cards: ["gdp", "gdp-growth", "gdp-per-capita", "inflation"].map((id) => cardFrom(META[id], sliceFrom(SERIES[id].VNM, from))),
     charts: [
-      chart("GDP, current US$", META.gdp, gdp, lineChart([{ name: "GDP", color: "#9b1c1c", points: gdp }], { highlightLast: true, unit: "current US$" })),
-      chart("GDP growth", META["gdp-growth"], growth, lineChart([{ name: "GDP growth", color: "#0e6e66", points: growth }], { highlightLast: true, unit: "%", callouts: [2020], yearLabel: true })),
-      { title: "GDP by sector", unit: "% of GDP", source: META["agriculture-share"].source, url: META["agriculture-share"].source_url, years: yearSpan(layers[0].points), legend: legend(layers), svg: stackChart(layers, { percent: true }) },
-      chart("Inflation", META.inflation, inflation, lineChart([{ name: "Inflation", color: "#8a5a12", points: inflation }], { highlightLast: true, unit: "%" })),
+      chart("GDP, current US$", META.gdp, gdp, lineChart([{ name: "GDP", color: "#9b1c1c", points: gdp }], { highlightLast: true, unit: "current US$", width: 640, height: 176 })),
+      chart("GDP growth", META["gdp-growth"], growth, lineChart([{ name: "GDP growth", color: "#0e6e66", points: growth }], { highlightLast: true, unit: "%", callouts: [2020], yearLabel: true, width: 640, height: 176 })),
+      { title: "GDP by sector", unit: "% of GDP", source: META["agriculture-share"].source, url: META["agriculture-share"].source_url, years: yearSpan(layers[0].points), legend: legend(layers), svg: stackChart(layers, { percent: true, width: 640, height: 168 }) },
+      chart("Inflation, consumer prices", META.inflation, inflation, lineChart([{ name: "Inflation", color: "#8a5a12", points: inflation }], { highlightLast: true, unit: "%", width: 640, height: 176 })),
     ],
-    about: `Gross domestic product is output at purchaser prices. Growth is the yearly percent change at constant prices. Per person divides GDP by the mid-year population. Inflation is the yearly change in consumer prices. Units: current US dollars and percent. Source: World Bank, World Development Indicators. Last year: ${gdpLast[0]}.`,
+    about: `GDP is output at purchaser prices. Growth is the yearly change at constant prices. Per person divides GDP by the mid-year population. Inflation is the yearly change in consumer prices. Source: World Bank WDI. Last year: ${gdpLast[0]}.`,
     csv: seriesCsv("economy.csv", ["gdp", "gdp-growth", "gdp-per-capita", "inflation"].map((id) => META[id]), SERIES),
     meaning,
   });
