@@ -4,7 +4,7 @@ export function barChart(rows, opts = {}) {
   const data = rows.filter((r) => Number.isFinite(r.value));
   if (!data.length) return `<p class="empty">No values for this comparison.</p>`;
   const w = opts.width || 460;
-  const rowH = 30;
+  const rowH = opts.rowH || 30;
   const h = 12 + data.length * rowH;
   const padL = opts.padL || 108;
   const padR = 78;

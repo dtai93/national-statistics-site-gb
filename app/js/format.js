@@ -28,6 +28,15 @@ export function formatValue(value, unit, decimals) {
   return text + " " + unit;
 }
 
+export function formatParts(value, unit, decimals) {
+  if (typeof unit === "string" && unit.startsWith("% of ")) {
+    const d = decimals == null ? 1 : decimals;
+    const text = trimZeros(Number(value).toFixed(d));
+    return { num: text + "%", unit: unit.slice(2) };
+  }
+  return { num: formatValue(value, unit, decimals), unit: "" };
+}
+
 export function formatChange(curr, prev, prevYear, unit) {
   if (prev == null || curr == null || !Number.isFinite(curr) || !Number.isFinite(prev)) return "No earlier year";
   const diff = curr - prev;

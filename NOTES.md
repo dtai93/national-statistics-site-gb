@@ -16,3 +16,6 @@ Next: phase 2 builds the static site (hash routes, charts, phone layout) on this
 
 Done: Sen Atlas site in app/. Hash routes for overview, people, economy, work, trade, society, environment, compare, explore and sources. Year chips, country chips, chart/table toggle and CSV download all write the hash. Screenshots: 1-overview.jpg (cover), 2-compare.jpg, 3-explore.jpg, 4-phone.jpg. main.ts copies app and screenshots and writes dossier.json.
 Next: phase 3 can tighten type on the six-column cards (a few values wrap) and the life-expectancy spike around 2021, which is in the WDI series as stored. Phone nav is a horizontal scroll, so later sections sit off the first screen. Do not invent figures.
+
+Done: cover, economy (From 2015), compare (VNM THA IDN PHL MYS) and phone shots. Card units sit beside the number. Releases table closes inside the 800px cover. Phone nav wraps so every section is on the first screen. main.ts twice and check-data pass. README written.
+Next for a v2: the exports card title still wraps to two lines; life expectancy's 2021 jump is the stored WDI series; peer lines on Compare use five-year steps, so the table shows dashes between them.

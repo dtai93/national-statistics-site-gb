@@ -29,12 +29,12 @@ export async function render(root) {
   const gMeta = META["gdp-growth"];
   const pMeta = META["gdp-per-capita"];
   const cards = IDS.map((id) => figureCard(cardFrom(META[id], ALL[id].VNM))).join("");
-  const growth = lineChart([{ name: "GDP growth", color: "#9b1c1c", points: ECON["gdp-growth"].VNM }], { highlightLast: true, height: 236 });
+  const growth = lineChart([{ name: "GDP growth", color: "#9b1c1c", points: ECON["gdp-growth"].VNM }], { highlightLast: true, width: 780, height: 168 });
   const peers = Object.keys(COLORS).map((iso) => {
     const last = ECON["gdp-per-capita"][iso].slice(-1)[0];
     return { label: countryName(iso), value: last[1], color: COLORS[iso], text: formatValue(last[1], "current US$", 0) };
   }).sort((a, b) => b.value - a.value);
-  const bars = barChart(peers, { padL: 102, width: 460 });
+  const bars = barChart(peers, { padL: 102, width: 480, rowH: 24 });
   const releases = RELEASES.map((r) => `<div class="release"><a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.label)}</a><span>${esc(releaseValue(r))}</span><span>${esc(r.period)} · ${esc(r.released)}</span></div>`).join("");
   root.innerHTML = `<article class="page">
     <header class="hero">
