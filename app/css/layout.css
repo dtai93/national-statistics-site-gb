@@ -75,6 +75,8 @@
   font-size: 13px;
 }
 .chip.is-on, .seg a.is-on { background: var(--lacquer); border-color: var(--lacquer); color: #fffaf3; font-weight: 700; }
+a.download { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--jade); color: #fffaf3; text-decoration: none; font-weight: 700; font-size: 13px; }
+.rank { margin: 2px 0 4px; font-weight: 700; }
 table.rel { width: 100%; border-collapse: collapse; margin-top: 1px; font-size: 12.5px; font-variant-numeric: tabular-nums; table-layout: fixed; }
 table.rel th, table.rel td { text-align: left; padding: 1px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 table.rel th:nth-child(1), table.rel td:nth-child(1) { width: 32%; }
