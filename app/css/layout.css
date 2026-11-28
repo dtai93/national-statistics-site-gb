@@ -90,6 +90,18 @@ table.rel tr.group td { font-weight: 700; background: var(--chip); letter-spacin
 table.rel a { font-weight: 650; }
 .releases-panel { margin-top: 4px; }
 .cover-foot { margin: 4px 0 0; font-size: 13px; color: var(--ink); }
+.cover .hero h1 { font-size: 20px; line-height: 1.15; }
+.cover .hero-src, .cover .method { margin: 0; font-size: 12.5px; line-height: 1.25; }
+.cover .band { margin: 6px 0 0; }
+.cover .band h2 { font-size: 13px; margin: 0 0 4px; }
+.cover .official-row, .cover .kpi-grid.kpi-6 { gap: 8px; }
+.cover .fig { padding: 2px 6px 2px; }
+.cover .fig h3 { font-size: 13px; line-height: 1.1; }
+.cover .fig .val { font-size: 24px; line-height: 1; }
+.cover .fig .src { font-size: 12px; margin: 0; line-height: 1.15; }
+.cover .fig-row { min-height: 16px; }
+.cover .spark { width: 72px; height: 16px; }
+.cover .split { margin-top: 8px; gap: 8px; }
 .split { margin-top: 4px; }
 .about { background: #fff6ee; border-left: 4px solid var(--jade); padding: 4px 8px 6px; margin: 4px 0; }
 .about h2 { font-size: 14px; }

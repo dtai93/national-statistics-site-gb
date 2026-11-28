@@ -16,8 +16,20 @@ import { formatValue, countryName, shortSource } from "../format.js";
 
 const ALL = Object.assign({}, PEOPLE, ECON, WORK, TRADE, SOC, ENV);
 const META = metaMap(INDICATORS);
-const IDS = ["population", "gdp", "gdp-growth", "gdp-per-capita", "inflation", "exports-share"];
-const SHORT = { "exports-share": "Exports", inflation: "Inflation" };
+const IDS = [
+  "population", "gdp", "gdp-growth", "gdp-per-capita", "inflation", "exports-share",
+  "life-expectancy", "unemployment", "internet-users", "forest-area", "poverty-3usd", "electricity-access",
+];
+const SHORT = {
+  "exports-share": "Exports",
+  inflation: "Inflation",
+  "life-expectancy": "Life expectancy",
+  unemployment: "Unemployment",
+  "internet-users": "Internet users",
+  "forest-area": "Forest area",
+  "poverty-3usd": "Poverty $3/day",
+  "electricity-access": "Electricity access",
+};
 const COLORS = { VNM: "#9b1c1c", THA: "#0e6e66", IDN: "#c45378", PHL: "#1d6a9a", MYS: "#8a5a12", KHM: "#3f5c6b" };
 const METHOD = "NSO and World Bank WDI use different methods, so their 2025 population and GDP per capita differ. Both are shown, each with its source.";
 
@@ -49,7 +61,7 @@ export async function render(root) {
   const bars = barChart(peers, { padL: 102, width: 480, rowH: 18, unit: "US$" });
   const peerYear = ECON["gdp-per-capita"].VNM.slice(-1)[0][0];
   const releases = releaseTable();
-  root.innerHTML = `<article class="page">
+  root.innerHTML = `<article class="page cover">
     <header class="hero">
       <p class="kicker">National statistics desk</p>
       <h1>Viet Nam in 2025: ${esc(nsoPop.value)} million people, GDP growth ${esc(nsoGrowth.value)}%.</h1>
