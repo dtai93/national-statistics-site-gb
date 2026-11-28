@@ -19,7 +19,7 @@ export function formatValue(value, unit, decimals) {
   if (unit === "current US$") return "US$" + compactMoney(n);
   if (unit === "current international $") return "Intl $" + compactMoney(n);
   if (unit === "USD") return "US$" + grouped(n, 0);
-  if (unit === "billion USD") return grouped(n, 2) + " bn USD";
+  if (unit === "billion USD") return "US$" + grouped(n, 2) + " bn";
   if (unit === "million persons") return grouped(n, 1) + " million";
   const d = decimals == null ? 1 : decimals;
   const text = trimZeros(n.toFixed(d));

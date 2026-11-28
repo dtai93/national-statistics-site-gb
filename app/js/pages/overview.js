@@ -105,7 +105,7 @@ function officialCard(r) {
     <header><h3>${esc(label)}</h3></header>
     <p class="val">${esc(releaseValue(r))}</p>
     <p class="src">${esc(shortPeriod(r.period))}</p>
-    <p class="src">Issued ${esc(r.released)} · <a href="${esc(r.source_url)}" target="_blank" rel="noopener">NSO Viet Nam</a></p>
+    <p class="src">Issued ${esc(r.released)} · <a href="${esc(r.source_url)}" target="_blank" rel="noopener">NSO</a></p>
   </article>`;
 }
 

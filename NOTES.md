@@ -22,3 +22,6 @@ Next for a v2: the exports card title still wraps to two lines; life expectancy'
 
 Done: V2 cover uses one NSO headline, an NSO official row and a WDI card row, a fixed releases table, larger type, unit axes and captions, annual 2000-2025 economy peers, compare rank plus CSV with all six countries, about panels and CSV on topic pages, and a two-column phone grid. Four screenshots retaken. check-data and main.ts pass. 2,738 figures, 38 indicators.
 Next: people, work, trade, society and environment peers are still five-year steps. Regions page was not added. Do not invent figures.
+
+Done: V3 puts the second World Bank row back (12 cards), shows each unit under the value, keeps the NSO row inside the content width, and gives the cover growth chart a full plot with labels off the line. Economy's lower charts sit fully in the 800px frame. Compare has the WDI source line under the latest-year bars. NSO money reads US$499.24 bn. Phone shot ends on whole cards, including Exports of GDP. check-data and main.ts pass. 2,738 figures, 38 indicators.
+Next: no new fetch this pass. Do not invent figures.

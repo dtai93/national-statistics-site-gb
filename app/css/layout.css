@@ -90,6 +90,7 @@ table.rel th { color: var(--muted); font-size: 12px; font-weight: 650; }
 table.rel tr.group td { font-weight: 700; background: var(--chip); letter-spacing: 0.04em; text-transform: uppercase; font-size: 12px; color: var(--lacquer-deep); }
 table.rel a { font-weight: 650; }
 .releases-panel { margin-top: 4px; }
+.cover .releases-panel { margin-top: 22px; }
 .cover-foot { margin: 4px 0 0; font-size: 13px; color: var(--ink); }
 .cover .hero h1 { font-size: 20px; line-height: 1.15; }
 .cover .hero-src, .cover .method { margin: 0; font-size: 12.5px; line-height: 1.25; }
@@ -117,7 +118,7 @@ table.rel a { font-weight: 650; }
 .kpi-4 .spark { width: 70px; height: 16px; }
 .page-head h1 { font-size: 24px; line-height: 1.1; }
 .page-head .chips { margin-top: 4px; }
-.meaning { background: #fff6ee; border-left: 4px solid var(--lotus); padding: 8px 12px; margin-top: 8px; }
+.meaning { background: #fff6ee; border-left: 4px solid var(--lotus); padding: 8px 12px; margin-top: 36px; }
 .meaning h2 { font-size: 16px; margin-bottom: 4px; }
 .meaning p { margin: 0; }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
@@ -163,9 +164,11 @@ table.data th { color: var(--muted); font-size: 12px; font-weight: 650; }
   .hero h1 { font-size: 16px; line-height: 1.2; max-height: 3.6em; overflow: hidden; }
   .hero-src, .method { font-size: 12px; line-height: 1.25; }
   .fig { padding: 3px 6px 4px; }
+  .fig.official .src { font-size: 12px; line-height: 1.15; }
+  .cover .kpi-grid.kpi-6 .fig:nth-child(n+7) { margin-top: 48px; }
   .fig h3 { font-size: 13px; }
-  .fig .val { font-size: 20px; white-space: normal; }
-  .fig .unit { display: block; margin-left: 0; font-size: 12px; }
+  .fig .val { font-size: 22px; white-space: nowrap; }
+  .fig .unit { display: block; margin-left: 0; font-size: 12px; line-height: 1.1; }
   .fig .yr, .fig .src, .srcnote { font-size: 12px; }
   .fig-row { min-height: 0; }
   .spark { display: none; }
