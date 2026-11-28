@@ -33,18 +33,19 @@
 .method { margin: 2px 0 0; font-size: 12.5px; line-height: 1.3; color: var(--ink); }
 .band { margin: 4px 0 0; }
 .band h2 { font-size: 14px; margin: 0 0 2px; }
-.official-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
-.fig.official { border-top-color: var(--jade); padding-bottom: 3px; }
-.fig.official .val { font-size: 26px; }
-.fig.official .src { white-space: nowrap; }
-.kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 6px 0; }
-.kpi-grid.kpi-6 { grid-template-columns: repeat(6, 1fr); }
+.official-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+.fig.official { border-top-color: var(--jade); padding-bottom: 3px; min-width: 0; }
+.fig.official .val { font-size: 24px; }
+.fig.official .src { white-space: normal; }
+.kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 6px 0; }
+.kpi-grid.kpi-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .kpi-4 { grid-template-columns: repeat(4, 1fr); }
 .fig {
   background: var(--paper);
   border: 1px solid var(--line);
   border-top: 3px solid var(--lacquer);
   padding: 3px 5px 3px;
+  min-width: 0;
 }
 .fig header { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
 .fig h3 { font-size: 14px; line-height: 1.15; }
