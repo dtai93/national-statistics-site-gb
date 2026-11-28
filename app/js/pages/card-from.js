@@ -33,13 +33,20 @@ export function cardFrom(meta, points) {
   const parts = formatParts(last[1], meta.unit, meta.decimals);
   const label = SHORT[meta.name] || meta.name;
   return {
-    label: parts.unit ? label + " (" + parts.unit + ")" : label,
+    label,
     value: parts.num,
-    unit: "",
+    unit: besideUnit(meta, parts),
     year: String(last[0]),
     change: prev ? formatChange(last[1], prev[1], prev[0], meta.unit) : "Single published year",
     source: shortSource(meta.source),
     href: meta.source_url,
     spark: points.map((p) => p[1]),
   };
+}
+
+function besideUnit(meta, parts) {
+  if (parts.unit) return parts.unit;
+  if (meta.id === "gdp-growth") return "annual, constant prices";
+  if (meta.id === "inflation") return "consumer prices, annual";
+  return "";
 }
