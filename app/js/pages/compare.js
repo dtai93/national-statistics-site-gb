@@ -54,7 +54,7 @@ export async function render(root, route) {
     <p>${esc(meta.definition)} Unit: ${esc(meta.unit)}.</p>
     <div class="split">
       <figure class="panel"><figcaption><strong>Over time</strong><span class="cap">${esc(meta.unit)} | ${esc(span)} | <a href="${esc(meta.source_url)}" target="_blank" rel="noopener">${esc(shortSource(meta.source))}</a></span></figcaption><div class="legend">${lines.map((s) => `<span><i class="swatch" style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>${lineChart(lines, { highlightLast: chosen.length < 2, unit: meta.unit })}<p class="srcnote">Lines join published years only. A missing year stays a gap.</p></figure>
-      <figure class="panel"><figcaption><strong>Latest published year</strong><span class="cap">${esc(meta.unit)} | newest year per country | <a href="${esc(meta.source_url)}" target="_blank" rel="noopener">${esc(shortSource(meta.source))}</a></span></figcaption>${barChart(latest, { padL: 110, width: 480, unit: axisUnit })}</figure>
+      <figure class="panel"><figcaption><strong>Latest published year</strong><span class="cap">${esc(meta.unit)} | newest year per country | <a href="${esc(meta.source_url)}" target="_blank" rel="noopener">${esc(shortSource(meta.source))}</a></span></figcaption>${barChart(latest, { padL: 110, width: 480, unit: axisUnit })}<p class="srcnote">Source: ${esc(meta.source)}. Each bar is that country's newest published year.</p></figure>
     </div>
     <section class="panel" style="margin-top:8px"><h2>All published years</h2><table class="data">${head}${body}</table></section>
   </article>`;
