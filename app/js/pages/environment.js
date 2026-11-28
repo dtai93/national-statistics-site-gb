@@ -3,7 +3,7 @@ import { INDICATORS } from "../../data/indicators.js";
 import { lineChart } from "../charts/line.js";
 import { yearSpan } from "../format.js";
 import { cardFrom, metaMap, sliceFrom } from "./card-from.js";
-import { fromYear, renderTopic } from "./topic-shell.js";
+import { fromYear, renderTopic, seriesCsv } from "./topic-shell.js";
 
 const META = metaMap(INDICATORS);
 
@@ -29,6 +29,8 @@ export async function render(root, route) {
       chart("Renewable energy", META["renewable-energy"], renew, lineChart([{ name: "Renewable energy", color: "#8a5a12", points: renew }], { highlightLast: true, unit: "%" })),
       chart("Protected areas", META["protected-areas"], parks, lineChart([{ name: "Protected areas", color: "#1d6a9a", points: parks }], { highlightLast: true, unit: "%" })),
     ],
+    about: `CO2 per person excludes land-use change. Forest area is the share of land under forest. Renewable energy is its share of final energy use. Protected areas cover land and sea set aside from ordinary use. Source: World Bank, World Development Indicators. Last year for forest area: ${f[0]}.`,
+    csv: seriesCsv("environment.csv", ["co2-per-capita", "forest-area", "renewable-energy", "protected-areas"].map((id) => META[id]), SERIES),
     meaning,
   });
 }

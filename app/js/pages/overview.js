@@ -41,7 +41,7 @@ export async function render(root) {
     return figureCard(card);
   }).join("");
   const gPts = ECON["gdp-growth"].VNM;
-  const growth = lineChart([{ name: "GDP growth", color: "#9b1c1c", points: gPts }], { highlightLast: true, yearLabel: true, callouts: [2020], unit: "%", width: 780, height: 108 });
+  const growth = lineChart([{ name: "GDP growth", color: "#9b1c1c", points: gPts }], { highlightLast: true, yearLabel: true, callouts: [2020], unit: "%", width: 780, height: 92 });
   const peers = Object.keys(COLORS).map((iso) => {
     const last = ECON["gdp-per-capita"][iso].slice(-1)[0];
     return { label: countryName(iso), value: last[1], color: COLORS[iso], text: formatValue(last[1], "current US$", 0) };
@@ -69,7 +69,16 @@ export async function render(root) {
       <figure class="panel"><figcaption><strong>Viet Nam vs ASEAN peers</strong><span class="cap">US$ per person | ${peerYear} | <a href="${esc(pMeta.source_url)}" target="_blank" rel="noopener">${esc(shortSource(pMeta.source))}</a></span></figcaption>${bars}</figure>
     </div>
     <section class="panel releases-panel"><h2>Latest national releases</h2>${releases}</section>
+    <p class="cover-foot">${figureCount()} figures | ${INDICATORS.length} indicators | sources: NSO Viet Nam, World Bank WDI | data fetched 2026-11-28</p>
   </article>`;
+}
+
+function figureCount() {
+  let n = RELEASES.length;
+  Object.values(ALL).forEach((block) => {
+    Object.values(block).forEach((points) => { n += points.length; });
+  });
+  return n;
 }
 
 function pick(label, period) {

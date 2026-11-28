@@ -31,10 +31,11 @@ export function cardFrom(meta, points) {
   const last = points[points.length - 1];
   const prev = points.length > 1 ? points[points.length - 2] : null;
   const parts = formatParts(last[1], meta.unit, meta.decimals);
+  const label = SHORT[meta.name] || meta.name;
   return {
-    label: SHORT[meta.name] || meta.name,
+    label: parts.unit ? label + " (" + parts.unit + ")" : label,
     value: parts.num,
-    unit: parts.unit,
+    unit: "",
     year: String(last[0]),
     change: prev ? formatChange(last[1], prev[1], prev[0], meta.unit) : "Single published year",
     source: shortSource(meta.source),

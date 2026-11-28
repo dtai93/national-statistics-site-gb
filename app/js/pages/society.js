@@ -3,7 +3,7 @@ import { INDICATORS } from "../../data/indicators.js";
 import { lineChart } from "../charts/line.js";
 import { yearSpan } from "../format.js";
 import { cardFrom, metaMap, sliceFrom } from "./card-from.js";
-import { fromYear, renderTopic } from "./topic-shell.js";
+import { fromYear, renderTopic, seriesCsv } from "./topic-shell.js";
 
 const META = metaMap(INDICATORS);
 
@@ -33,6 +33,8 @@ export async function render(root, route) {
       chart("Tertiary enrollment", META["tertiary-enrollment"], school, lineChart([{ name: "Tertiary enrollment", color: "#1d6a9a", points: school }], { highlightLast: true, unit: "%" })),
       chart("Health expenditure", META["health-expenditure"], health, lineChart([{ name: "Health expenditure", color: "#8a5a12", points: health }], { highlightLast: true, unit: "%" })),
     ],
+    about: `Poverty is the share of people living on less than $3.00 a day in 2021 prices. The Gini index measures how uneven incomes are, from 0 to 100. Internet users and electricity access are shares of the population. Health expenditure is current spending as a share of GDP. Source: World Bank, World Development Indicators. Last year for poverty: ${p[0]}.`,
+    csv: seriesCsv("society.csv", ["poverty-3usd", "gini", "internet-users", "electricity-access"].map((id) => META[id]), SERIES),
     meaning,
   });
 }

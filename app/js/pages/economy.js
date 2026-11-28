@@ -6,7 +6,7 @@ import { stackChart } from "../charts/stack.js";
 import { formatValue, yearSpan } from "../format.js";
 import { esc } from "../charts/scale.js";
 import { cardFrom, metaMap, sliceFrom } from "./card-from.js";
-import { fromYear, legend, renderTopic } from "./topic-shell.js";
+import { fromYear, legend, renderTopic, seriesCsv } from "./topic-shell.js";
 
 const META = metaMap(INDICATORS);
 const SECTORS = [
@@ -41,6 +41,8 @@ export async function render(root, route) {
       { title: "GDP by sector", unit: "% of GDP", source: META["agriculture-share"].source, url: META["agriculture-share"].source_url, years: yearSpan(layers[0].points), legend: legend(layers), svg: stackChart(layers, { percent: true }) },
       chart("Inflation", META.inflation, inflation, lineChart([{ name: "Inflation", color: "#8a5a12", points: inflation }], { highlightLast: true, unit: "%" })),
     ],
+    about: `Gross domestic product is output at purchaser prices. Growth is the yearly percent change at constant prices. Per person divides GDP by the mid-year population. Inflation is the yearly change in consumer prices. Units: current US dollars and percent. Source: World Bank, World Development Indicators. Last year: ${gdpLast[0]}.`,
+    csv: seriesCsv("economy.csv", ["gdp", "gdp-growth", "gdp-per-capita", "inflation"].map((id) => META[id]), SERIES),
     meaning,
   });
 }

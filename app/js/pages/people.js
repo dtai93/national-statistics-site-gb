@@ -6,7 +6,7 @@ import { shareBar } from "../charts/pyramid-or-share.js";
 import { formatValue, yearSpan } from "../format.js";
 import { esc } from "../charts/scale.js";
 import { cardFrom, metaMap, sliceFrom } from "./card-from.js";
-import { fromYear, legend, renderTopic } from "./topic-shell.js";
+import { fromYear, legend, renderTopic, seriesCsv } from "./topic-shell.js";
 
 const META = metaMap(INDICATORS);
 const AGES = [
@@ -38,6 +38,8 @@ export async function render(root, route) {
       { title: "Age structure", unit: "% of population", source: META["age-0-14"].source, url: META["age-0-14"].source_url, years: yearSpan(ageLayers[0].points), legend: legend(ageLayers), svg: stackChart(ageLayers, { percent: true }) },
       { title: "Age shares, latest year in range", unit: "% of population", source: META["age-65-up"].source, url: META["age-65-up"].source_url, years: lastAge[0] ? String(lastAge[0][0]) : "no years", svg: shareBar(lastAge.map((p, i) => ({ label: AGES[i][1], value: p[1], color: AGES[i][2] }))) },
     ],
+    about: `Population is the mid-year count of residents. Life expectancy is how long a newborn would live if current death rates stayed in place. Fertility is the average number of births per woman. Infant mortality is deaths before the first birthday per 1,000 live births. Source: World Bank, World Development Indicators. Last year: ${popLast[0]}.`,
+    csv: seriesCsv("people.csv", ["population", "life-expectancy", "fertility", "infant-mortality"].map((id) => META[id]), SERIES),
     meaning,
   });
 }

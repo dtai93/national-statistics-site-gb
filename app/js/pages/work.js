@@ -7,7 +7,7 @@ import { shareBar } from "../charts/pyramid-or-share.js";
 import { yearSpan } from "../format.js";
 import { esc } from "../charts/scale.js";
 import { cardFrom, metaMap, sliceFrom } from "./card-from.js";
-import { fromYear, legend, renderTopic } from "./topic-shell.js";
+import { fromYear, legend, renderTopic, seriesCsv } from "./topic-shell.js";
 
 const META = metaMap(INDICATORS);
 const JOBS = [
@@ -39,6 +39,8 @@ export async function render(root, route) {
       { title: "Employment by sector", unit: "% of employment", source: META["employment-agriculture"].source, url: META["employment-agriculture"].source_url, years: yearSpan(layers[0].points), legend: legend(layers), svg: stackChart(layers, { percent: true }) },
       { title: "Employment shares, latest year in range", unit: "% of employment", source: META["employment-services"].source, url: META["employment-services"].source_url, years: last[0] ? String(last[0][0]) : "no years", svg: shareBar(last.map((p, i) => ({ label: JOBS[i][1], value: p[1], color: JOBS[i][2] }))) },
     ],
+    about: `Labour force participation is the share of people aged 15 and over who are working or looking for work. Unemployment is the share of that labour force without a job. Employment shares split jobs across agriculture, industry and services. Unit: percent. Source: World Bank, World Development Indicators. Last year: ${part[part.length - 1][0]}.`,
+    csv: seriesCsv("work.csv", ["labour-participation", "unemployment", "labour-participation-female", "employment-services"].map((id) => META[id]), SERIES),
     meaning,
   });
 }

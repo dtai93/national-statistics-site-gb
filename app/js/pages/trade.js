@@ -5,7 +5,7 @@ import { lineChart } from "../charts/line.js";
 import { formatValue, yearSpan } from "../format.js";
 import { esc } from "../charts/scale.js";
 import { cardFrom, metaMap, sliceFrom } from "./card-from.js";
-import { fromYear, legend, renderTopic } from "./topic-shell.js";
+import { fromYear, legend, renderTopic, seriesCsv } from "./topic-shell.js";
 
 const META = metaMap(INDICATORS);
 
@@ -40,6 +40,8 @@ export async function render(root, route) {
       chart("FDI net inflows", META["fdi-inflows"], fdi, lineChart([{ name: "FDI", color: "#8a5a12", points: fdi }], { highlightLast: true, unit: "current US$" })),
       chart("Remittances received", META.remittances, rem, lineChart([{ name: "Remittances", color: "#c45378", points: rem }], { highlightLast: true, unit: "current US$" })),
     ],
+    about: `Exports and imports of goods and services are shares of GDP. Foreign direct investment is net inflows in current US dollars. Personal remittances are money sent home by people working abroad. Source: World Bank, World Development Indicators. Last year for the export share: ${exp[exp.length - 1][0]}.`,
+    csv: seriesCsv("trade.csv", ["exports-share", "imports-share", "fdi-inflows", "remittances"].map((id) => META[id]), SERIES),
     meaning,
   });
 }

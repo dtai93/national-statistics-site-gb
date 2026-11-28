@@ -19,3 +19,6 @@ Next: phase 3 can tighten type on the six-column cards (a few values wrap) and t
 
 Done: cover, economy (From 2015), compare (VNM THA IDN PHL MYS) and phone shots. Card units sit beside the number. Releases table closes inside the 800px cover. Phone nav wraps so every section is on the first screen. main.ts twice and check-data pass. README written.
 Next for a v2: the exports card title still wraps to two lines; life expectancy's 2021 jump is the stored WDI series; peer lines on Compare use five-year steps, so the table shows dashes between them.
+
+Done: V2 cover uses one NSO headline, an NSO official row and a WDI card row, a fixed releases table, larger type, unit axes and captions, annual 2000-2025 economy peers, compare rank plus CSV with all six countries, about panels and CSV on topic pages, and a two-column phone grid. Four screenshots retaken. check-data and main.ts pass. 2,738 figures, 38 indicators.
+Next: people, work, trade, society and environment peers are still five-year steps. Regions page was not added. Do not invent figures.
