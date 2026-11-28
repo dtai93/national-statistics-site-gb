@@ -14,6 +14,7 @@ export async function render(root) {
   root.innerHTML = `<article class="page">
     <header class="page-head"><p class="kicker">Sources</p><h1>Methodology and sources</h1></header>
     <section class="meaning"><h2>How the figures were handled</h2>
+      <p>NSO and the World Bank WDI publish different 2025 values for population and GDP per capita because each office uses its own methods. Both are shown, each with its source.</p>
       <p>Sen Atlas copies published numbers. It does not estimate, interpolate or fill a missing year. A blank in a table is a year the source did not publish in this pull. World Bank values are the World Development Indicators API figures fetched on 28 November 2026, rounded only to the decimal places stored with each indicator. Viet Nam keeps every year that had a value. Thailand, Indonesia, the Philippines, Malaysia and Cambodia keep years divisible by five, plus the latest year. National Statistics Office figures are the numbers written in the English release, including when the release itself says estimated. Where the Office and the World Bank disagree — 2025 population and 2025 GDP per capita — both are shown, each with its own source.</p>
     </section>
     <section class="panel" style="margin-top:8px"><h2>How to cite</h2>
