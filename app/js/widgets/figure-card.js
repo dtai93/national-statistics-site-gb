@@ -6,7 +6,7 @@ export function figureCard(fig) {
   const source = fig.href
     ? `<a href="${esc(fig.href)}" target="_blank" rel="noopener">${esc(fig.source)}</a>`
     : esc(fig.source);
-  const unit = fig.unit ? `<span class="unit">${esc(fig.unit)}</span>` : "";
+  const unit = fig.unit ? `<span class="unit"> ${esc(fig.unit)}</span>` : "";
   return `<article class="fig">
     <header><h3>${esc(fig.label)}</h3><span class="yr">${esc(fig.year)}</span></header>
     <p class="val">${esc(fig.value)}${unit}</p>

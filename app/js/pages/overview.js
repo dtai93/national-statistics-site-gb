@@ -41,7 +41,7 @@ export async function render(root) {
     if (SHORT[id]) card.label = SHORT[id];
     return figureCard(card);
   }).join("");
-  const growth = lineChart([{ name: "GDP growth", color: "#9b1c1c", points: ECON["gdp-growth"].VNM }], { highlightLast: true, width: 780, height: 118 });
+  const growth = lineChart([{ name: "GDP growth", color: "#9b1c1c", points: ECON["gdp-growth"].VNM }], { highlightLast: true, width: 780, height: 88 });
   const peers = Object.keys(COLORS).map((iso) => {
     const last = ECON["gdp-per-capita"][iso].slice(-1)[0];
     return { label: countryName(iso), value: last[1], color: COLORS[iso], text: formatValue(last[1], "current US$", 0) };
@@ -91,10 +91,10 @@ function releaseTable() {
   const shown = new Set(["GDP growth|2026, nine months", "Average CPI|2026, ten months", "Exports of goods|2026, ten months", "Imports of goods|2026, ten months", "Disbursed FDI|2026, ten months", "Average population|2025"]);
   const full = RELEASES.filter((r) => r.period === "2025" && !shown.has(r.label + "|" + r.period));
   const ytd = RELEASES.filter((r) => r.period !== "2025" && !shown.has(r.label + "|" + r.period));
-  const note = ytd.length ? "" : `<tr class="group"><td colspan="5">2026 year to date — official row above</td></tr>`;
+  const ytdBlock = ytd.length ? groupRows("2026 year to date", ytd) : "";
   return `<table class="rel">
     <thead><tr><th>Indicator</th><th class="num">Value</th><th>Period</th><th>Issued</th><th>Source</th></tr></thead>
-    <tbody>${groupRows("2025 full year", full)}${ytd.length ? groupRows("2026 year to date", ytd) : note}</tbody>
+    <tbody>${groupRows("2025 full year", full)}${ytdBlock}</tbody>
   </table>`;
 }
 

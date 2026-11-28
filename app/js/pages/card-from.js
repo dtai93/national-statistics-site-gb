@@ -10,13 +10,29 @@ export function sliceFrom(points, from) {
   return points.filter((p) => p[0] >= from);
 }
 
+const SHORT = {
+  "Exports of goods and services": "Exports",
+  "Imports of goods and services": "Imports",
+  "Foreign direct investment, net inflows": "FDI, net inflows",
+  "Life expectancy at birth": "Life expectancy",
+  "Inflation, consumer prices": "Inflation",
+  "Labour force participation": "Labour force rate",
+  "Female labour force participation": "Female labour force",
+  "Poverty at $3.00 a day": "Poverty, $3 a day",
+  "Access to electricity": "Electricity access",
+  "Personal remittances received": "Remittances received",
+  "Agriculture share of GDP": "Agriculture share",
+  "Industry share of GDP": "Industry share",
+  "Services share of GDP": "Services share",
+};
+
 export function cardFrom(meta, points) {
   if (!points.length) return null;
   const last = points[points.length - 1];
   const prev = points.length > 1 ? points[points.length - 2] : null;
   const parts = formatParts(last[1], meta.unit, meta.decimals);
   return {
-    label: meta.name,
+    label: SHORT[meta.name] || meta.name,
     value: parts.num,
     unit: parts.unit,
     year: String(last[0]),

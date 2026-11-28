@@ -19,7 +19,7 @@
   white-space: nowrap;
 }
 .nav a.is-on { background: #fffaf3; color: var(--lacquer-deep); font-weight: 700; }
-.page { padding: 4px 12px 6px; max-width: 1240px; margin: 0 auto; }
+.page { padding: 2px 12px 2px; max-width: 1240px; margin: 0 auto; }
 .kicker {
   margin: 0 0 2px;
   color: var(--lacquer);
@@ -35,7 +35,7 @@
 .band h2 { font-size: 14px; margin: 0 0 2px; }
 .official-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
 .fig.official { border-top-color: var(--jade); padding-bottom: 3px; }
-.fig.official .val { font-size: 22px; }
+.fig.official .val { font-size: 26px; }
 .fig.official .src { white-space: nowrap; }
 .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 6px 0; }
 .kpi-grid.kpi-6 { grid-template-columns: repeat(6, 1fr); }
@@ -44,23 +44,23 @@
   background: var(--paper);
   border: 1px solid var(--line);
   border-top: 3px solid var(--lacquer);
-  padding: 4px 7px 5px;
+  padding: 3px 5px 3px;
 }
 .fig header { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
-.fig h3 { font-size: 12.5px; line-height: 1.15; }
-.fig .yr { font-size: 12px; color: var(--muted); white-space: nowrap; }
-.fig .val { font-size: 18px; line-height: 1.1; margin: 1px 0; font-weight: 700; white-space: nowrap; }
-.fig .unit { font-size: 11px; font-weight: 650; margin-left: 3px; }
+.fig h3 { font-size: 14px; line-height: 1.15; }
+.fig .yr { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.fig .val { font-size: 26px; line-height: 1.05; margin: 1px 0; font-weight: 700; white-space: nowrap; letter-spacing: -0.03em; }
+.fig .unit { font-size: 13px; font-weight: 650; margin-left: 3px; }
 .fig-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 22px; }
 .fig .chg { margin: 0; font-size: 12px; color: var(--jade-deep); }
-.fig .src, .srcnote { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.fig .src, .srcnote { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 .fig .src a, .srcnote a { color: var(--muted); }
 .split { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 8px; }
 .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .panel { background: var(--paper); border: 1px solid var(--line); margin: 0; padding: 4px 8px 6px; }
 .panel h2 { font-size: 15px; margin-bottom: 1px; }
-.panel figcaption { font-size: 12.5px; color: var(--muted); }
-.panel figcaption strong { color: var(--ink); font-size: 14px; display: block; }
+.panel figcaption { font-size: 13px; color: var(--muted); }
+.panel figcaption strong { color: var(--ink); font-size: 15px; display: block; }
 .chips { margin-top: 6px; }
 .chip, .seg a {
   display: inline-block;
