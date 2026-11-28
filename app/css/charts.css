@@ -1,0 +1,18 @@
+.chart { width: 100%; height: auto; display: block; }
+.chart .tick {
+  font-size: 12px;
+  fill: #3e342c;
+  font-family: Bahnschrift, "Segoe UI", sans-serif;
+}
+.chart .last {
+  font-size: 12px;
+  fill: #9b1c1c;
+  font-weight: 700;
+  font-family: Bahnschrift, "Segoe UI", sans-serif;
+}
+.chart .grid { stroke: #eadfce; stroke-width: 1; }
+.chart .axis { stroke: #c9b49a; stroke-width: 1; }
+.spark { display: block; flex: 0 0 auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 2px 0 4px; font-size: 12.5px; }
+.swatch { width: 10px; height: 10px; display: inline-block; margin-right: 4px; vertical-align: -1px; }
+.share-label { font-size: 12px; fill: #1b140f; font-family: Bahnschrift, "Segoe UI", sans-serif; }

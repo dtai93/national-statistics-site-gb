@@ -1,0 +1,34 @@
+@import "layout.css";
+@import "charts.css";
+
+:root {
+  --ivory: #f3eee4;
+  --paper: #fffdf8;
+  --ink: #1b140f;
+  --muted: #3e342c;
+  --line: #e0d3c2;
+  --lacquer: #9b1c1c;
+  --lacquer-deep: #6d1212;
+  --lotus: #c45378;
+  --lotus-soft: #f6d5df;
+  --jade: #0e6e66;
+  --jade-deep: #0a4f4a;
+  --gold: #8a5a12;
+  --chip: #f6efe4;
+  --sans: Bahnschrift, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+a { color: var(--lacquer-deep); }
+h1, h2, h3 { font-weight: 650; letter-spacing: -0.02em; margin: 0; }
+button, select, input { font: inherit; color: inherit; font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--lacquer); outline-offset: 2px; }
