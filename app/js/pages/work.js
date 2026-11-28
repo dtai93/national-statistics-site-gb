@@ -34,15 +34,15 @@ export async function render(root, route) {
       chart("Labour force participation", META["labour-participation"], part, lineChart([
         { name: "All, 15+", color: "#9b1c1c", points: part },
         { name: "Women, 15+", color: "#c45378", points: female },
-      ], { height: 220 }), legend([{ name: "All, 15+", color: "#9b1c1c" }, { name: "Women, 15+", color: "#c45378" }])),
-      chart("Unemployment", META.unemployment, unemp, lineChart([{ name: "Unemployment", color: "#0e6e66", points: unemp }], { highlightLast: true })),
-      { title: "Employment by sector", source: META["employment-agriculture"].source, url: META["employment-agriculture"].source_url, years: yearSpan(layers[0].points), legend: legend(layers), svg: stackChart(layers) },
-      { title: "Employment shares, latest year in range", source: META["employment-services"].source, url: META["employment-services"].source_url, years: last[0] ? String(last[0][0]) : "no years", svg: shareBar(last.map((p, i) => ({ label: JOBS[i][1], value: p[1], color: JOBS[i][2] }))) },
+      ], { height: 220, unit: "%" }), legend([{ name: "All, 15+", color: "#9b1c1c" }, { name: "Women, 15+", color: "#c45378" }])),
+      chart("Unemployment", META.unemployment, unemp, lineChart([{ name: "Unemployment", color: "#0e6e66", points: unemp }], { highlightLast: true, unit: "%" })),
+      { title: "Employment by sector", unit: "% of employment", source: META["employment-agriculture"].source, url: META["employment-agriculture"].source_url, years: yearSpan(layers[0].points), legend: legend(layers), svg: stackChart(layers, { percent: true }) },
+      { title: "Employment shares, latest year in range", unit: "% of employment", source: META["employment-services"].source, url: META["employment-services"].source_url, years: last[0] ? String(last[0][0]) : "no years", svg: shareBar(last.map((p, i) => ({ label: JOBS[i][1], value: p[1], color: JOBS[i][2] }))) },
     ],
     meaning,
   });
 }
 
 function chart(title, meta, points, svg, legendHtml) {
-  return { title, source: meta.source, url: meta.source_url, years: yearSpan(points), svg, legend: legendHtml || "" };
+  return { title, unit: meta.unit, source: meta.source, url: meta.source_url, years: yearSpan(points), svg, legend: legendHtml || "" };
 }

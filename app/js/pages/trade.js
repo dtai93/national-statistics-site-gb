@@ -29,20 +29,21 @@ export async function render(root, route) {
         title: "Trade as a share of GDP",
         source: META["exports-share"].source,
         url: META["exports-share"].source_url,
+        unit: "% of GDP",
         years: yearSpan(exp),
         legend: legend([{ name: "Exports", color: "#9b1c1c" }, { name: "Imports", color: "#0e6e66" }]),
         svg: lineChart([
           { name: "Exports", color: "#9b1c1c", points: exp },
           { name: "Imports", color: "#0e6e66", points: imp },
-        ]),
+        ], { unit: "% of GDP" }),
       },
-      chart("FDI net inflows", META["fdi-inflows"], fdi, lineChart([{ name: "FDI", color: "#8a5a12", points: fdi }], { highlightLast: true })),
-      chart("Personal remittances received", META.remittances, rem, lineChart([{ name: "Remittances", color: "#c45378", points: rem }], { highlightLast: true })),
+      chart("FDI net inflows", META["fdi-inflows"], fdi, lineChart([{ name: "FDI", color: "#8a5a12", points: fdi }], { highlightLast: true, unit: "current US$" })),
+      chart("Remittances received", META.remittances, rem, lineChart([{ name: "Remittances", color: "#c45378", points: rem }], { highlightLast: true, unit: "current US$" })),
     ],
     meaning,
   });
 }
 
 function chart(title, meta, points, svg) {
-  return { title, source: meta.source, url: meta.source_url, years: yearSpan(points), svg };
+  return { title, unit: meta.unit, source: meta.source, url: meta.source_url, years: yearSpan(points), svg };
 }

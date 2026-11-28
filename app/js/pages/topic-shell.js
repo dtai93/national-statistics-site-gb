@@ -1,7 +1,7 @@
 import { href } from "../state.js";
 import { esc } from "../charts/scale.js";
 import { figureCard } from "../widgets/figure-card.js";
-import { sourceNote } from "../widgets/source-note.js";
+import { shortSource } from "../format.js";
 
 const RANGES = [
   ["", "All years"],
@@ -28,11 +28,9 @@ export function renderTopic(root, route, model) {
   }).join("");
   const cards = model.cards.filter(Boolean).map(figureCard).join("");
   const charts = model.charts.map((chart) => `<figure class="panel">
-      <figcaption><strong>${esc(chart.title)}</strong></figcaption>
+      <figcaption><strong>${esc(chart.title)}</strong><span class="cap">${esc(chart.unit || "")} | ${esc(chart.years)} | <a href="${esc(chart.url)}" target="_blank" rel="noopener">${esc(shortSource(chart.source))}</a></span></figcaption>
       ${chart.legend || ""}
       ${chart.svg}
-      ${sourceNote(chart.source, chart.url)}
-      <p class="srcnote">${esc(chart.years)}</p>
     </figure>`).join("");
   root.innerHTML = `<article class="page">
     <header class="page-head">

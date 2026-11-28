@@ -28,15 +28,15 @@ export async function render(root, route) {
     title: "Poverty, learning and access",
     cards: ["poverty-3usd", "gini", "internet-users", "electricity-access"].map((id) => cardFrom(META[id], take(id))),
     charts: [
-      chart("Poverty at $3.00 a day", META["poverty-3usd"], poverty, lineChart([{ name: "Poverty", color: "#9b1c1c", points: poverty }], { highlightLast: true })),
-      chart("Internet users", META["internet-users"], net, lineChart([{ name: "Internet users", color: "#0e6e66", points: net }], { highlightLast: true })),
-      chart("Tertiary enrollment", META["tertiary-enrollment"], school, lineChart([{ name: "Tertiary enrollment", color: "#1d6a9a", points: school }], { highlightLast: true })),
-      chart("Health expenditure", META["health-expenditure"], health, lineChart([{ name: "Health expenditure", color: "#8a5a12", points: health }], { highlightLast: true })),
+      chart("Poverty at $3.00 a day", META["poverty-3usd"], poverty, lineChart([{ name: "Poverty", color: "#9b1c1c", points: poverty }], { highlightLast: true, unit: "%" })),
+      chart("Internet users", META["internet-users"], net, lineChart([{ name: "Internet users", color: "#0e6e66", points: net }], { highlightLast: true, unit: "%" })),
+      chart("Tertiary enrollment", META["tertiary-enrollment"], school, lineChart([{ name: "Tertiary enrollment", color: "#1d6a9a", points: school }], { highlightLast: true, unit: "%" })),
+      chart("Health expenditure", META["health-expenditure"], health, lineChart([{ name: "Health expenditure", color: "#8a5a12", points: health }], { highlightLast: true, unit: "%" })),
     ],
     meaning,
   });
 }
 
 function chart(title, meta, points, svg) {
-  return { title, source: meta.source, url: meta.source_url, years: yearSpan(points), svg };
+  return { title, unit: meta.unit, source: meta.source, url: meta.source_url, years: yearSpan(points), svg };
 }

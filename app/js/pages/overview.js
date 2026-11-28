@@ -8,12 +8,11 @@ import { SERIES as TRADE } from "../../data/series-trade.js";
 import { SERIES as SOC } from "../../data/series-society.js";
 import { SERIES as ENV } from "../../data/series-environment.js";
 import { figureCard } from "../widgets/figure-card.js";
-import { sourceNote } from "../widgets/source-note.js";
 import { lineChart } from "../charts/line.js";
 import { barChart } from "../charts/bar.js";
 import { esc } from "../charts/scale.js";
 import { cardFrom, metaMap } from "./card-from.js";
-import { formatValue, countryName } from "../format.js";
+import { formatValue, countryName, shortSource } from "../format.js";
 
 const ALL = Object.assign({}, PEOPLE, ECON, WORK, TRADE, SOC, ENV);
 const META = metaMap(INDICATORS);
@@ -41,12 +40,14 @@ export async function render(root) {
     if (SHORT[id]) card.label = SHORT[id];
     return figureCard(card);
   }).join("");
-  const growth = lineChart([{ name: "GDP growth", color: "#9b1c1c", points: ECON["gdp-growth"].VNM }], { highlightLast: true, width: 780, height: 88 });
+  const gPts = ECON["gdp-growth"].VNM;
+  const growth = lineChart([{ name: "GDP growth", color: "#9b1c1c", points: gPts }], { highlightLast: true, yearLabel: true, callouts: [2020], unit: "%", width: 780, height: 108 });
   const peers = Object.keys(COLORS).map((iso) => {
     const last = ECON["gdp-per-capita"][iso].slice(-1)[0];
     return { label: countryName(iso), value: last[1], color: COLORS[iso], text: formatValue(last[1], "current US$", 0) };
   }).sort((a, b) => b.value - a.value);
-  const bars = barChart(peers, { padL: 102, width: 480, rowH: 18 });
+  const bars = barChart(peers, { padL: 102, width: 480, rowH: 18, unit: "US$" });
+  const peerYear = ECON["gdp-per-capita"].VNM.slice(-1)[0][0];
   const releases = releaseTable();
   root.innerHTML = `<article class="page">
     <header class="hero">
@@ -64,8 +65,8 @@ export async function render(root) {
       <div class="kpi-grid kpi-6">${cards}</div>
     </section>
     <div class="split">
-      <figure class="panel"><figcaption><strong>GDP growth, constant prices</strong></figcaption>${growth}${sourceNote(gMeta.source, gMeta.source_url)}<p class="srcnote">${ECON["gdp-growth"].VNM[0][0]}–${ECON["gdp-growth"].VNM.slice(-1)[0][0]}. Latest year marked.</p></figure>
-      <figure class="panel"><figcaption><strong>Viet Nam vs ASEAN peers</strong></figcaption>${bars}${sourceNote(pMeta.source, pMeta.source_url)}<p class="srcnote">GDP per capita, latest year published for each country (2025 in this pull).</p></figure>
+      <figure class="panel"><figcaption><strong>GDP growth, constant prices</strong><span class="cap">% | ${gPts[0][0]}–${gPts[gPts.length - 1][0]} | <a href="${esc(gMeta.source_url)}" target="_blank" rel="noopener">${esc(shortSource(gMeta.source))}</a></span></figcaption>${growth}</figure>
+      <figure class="panel"><figcaption><strong>Viet Nam vs ASEAN peers</strong><span class="cap">US$ per person | ${peerYear} | <a href="${esc(pMeta.source_url)}" target="_blank" rel="noopener">${esc(shortSource(pMeta.source))}</a></span></figcaption>${bars}</figure>
     </div>
     <section class="panel releases-panel"><h2>Latest national releases</h2>${releases}</section>
   </article>`;

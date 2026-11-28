@@ -36,15 +36,15 @@ export async function render(root, route) {
     title: "Output, growth and prices",
     cards: ["gdp", "gdp-growth", "gdp-per-capita", "inflation"].map((id) => cardFrom(META[id], sliceFrom(SERIES[id].VNM, from))),
     charts: [
-      chart("GDP, current US$", META.gdp, gdp, lineChart([{ name: "GDP", color: "#9b1c1c", points: gdp }], { highlightLast: true })),
-      chart("GDP growth", META["gdp-growth"], growth, lineChart([{ name: "GDP growth", color: "#0e6e66", points: growth }], { highlightLast: true })),
-      { title: "GDP by sector", source: META["agriculture-share"].source, url: META["agriculture-share"].source_url, years: yearSpan(layers[0].points) + ". Shares need not sum to 100.", legend: legend(layers), svg: stackChart(layers) },
-      chart("Inflation, consumer prices", META.inflation, inflation, lineChart([{ name: "Inflation", color: "#8a5a12", points: inflation }], { highlightLast: true })),
+      chart("GDP, current US$", META.gdp, gdp, lineChart([{ name: "GDP", color: "#9b1c1c", points: gdp }], { highlightLast: true, unit: "current US$" })),
+      chart("GDP growth", META["gdp-growth"], growth, lineChart([{ name: "GDP growth", color: "#0e6e66", points: growth }], { highlightLast: true, unit: "%", callouts: [2020], yearLabel: true })),
+      { title: "GDP by sector", unit: "% of GDP", source: META["agriculture-share"].source, url: META["agriculture-share"].source_url, years: yearSpan(layers[0].points), legend: legend(layers), svg: stackChart(layers, { percent: true }) },
+      chart("Inflation", META.inflation, inflation, lineChart([{ name: "Inflation", color: "#8a5a12", points: inflation }], { highlightLast: true, unit: "%" })),
     ],
     meaning,
   });
 }
 
 function chart(title, meta, points, svg) {
-  return { title, source: meta.source, url: meta.source_url, years: yearSpan(points), svg };
+  return { title, unit: meta.unit, source: meta.source, url: meta.source_url, years: yearSpan(points), svg };
 }

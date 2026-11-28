@@ -27,7 +27,7 @@ export async function render(root, route) {
   const csvUrl = URL.createObjectURL(new Blob([toCsv(meta, ALL[meta.id] || {})], { type: "text/csv" }));
   const visual = view === "table"
     ? `<table class="data"><tr><th>Year</th><th>${esc(meta.name)}</th></tr>${points.map((p) => `<tr><td>${p[0]}</td><td>${esc(formatValue(p[1], meta.unit, meta.decimals))}</td></tr>`).join("")}</table>`
-    : lineChart([{ name: meta.name, color: "#9b1c1c", points }], { highlightLast: true });
+    : lineChart([{ name: meta.name, color: "#9b1c1c", points }], { highlightLast: true, yearLabel: true, unit: meta.unit });
   root.innerHTML = `<article class="page">
     <header class="page-head"><p class="kicker">Explore</p><h1>Indicator explorer</h1></header>
     <div class="tools"><input id="q" type="search" placeholder="Search indicators" value="${esc(q)}" aria-label="Search indicators"></div>

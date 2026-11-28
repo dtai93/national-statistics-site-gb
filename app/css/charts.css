@@ -4,6 +4,12 @@
   fill: #3e342c;
   font-family: Bahnschrift, "Segoe UI", sans-serif;
 }
+.chart .call {
+  font-size: 12px;
+  fill: #6d1212;
+  font-weight: 700;
+  font-family: Bahnschrift, "Segoe UI", sans-serif;
+}
 .chart .last {
   font-size: 12px;
   fill: #9b1c1c;

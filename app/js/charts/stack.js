@@ -6,7 +6,9 @@ export function stackChart(layers, opts = {}) {
   const years = [...maps[0].keys()].filter((year) => maps.every((m) => m.has(year))).sort((a, b) => a - b);
   if (!years.length) return `<p class="empty">No common years in this range.</p>`;
   const totals = years.map((year) => layers.reduce((sum, layer, i) => sum + maps[i].get(year), 0));
-  const max = Math.max(...totals, 1);
+  const percent = !!opts.percent;
+  const max = percent ? 100 : Math.max(...totals, 1);
+  const tickList = percent ? [0, 25, 50, 75, 100] : [0, max / 2, max];
   const w = opts.width || 680;
   const h = opts.height || 228;
   const pad = { l: 42, r: 10, t: 12, b: 26 };
@@ -15,10 +17,11 @@ export function stackChart(layers, opts = {}) {
   const gap = years.length > 16 ? 1 : 3;
   const bw = Math.max((iw - gap * (years.length - 1)) / years.length, 1);
   let svg = `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img">`;
-  [0, max / 2, max].forEach((t) => {
+  tickList.forEach((t) => {
     const yy = pad.t + (1 - t / max) * ih;
+    const label = percent ? String(t) + "%" : fmtTick(t);
     svg += `<line class="grid" x1="${pad.l}" y1="${yy.toFixed(1)}" x2="${w - pad.r}" y2="${yy.toFixed(1)}"/>`;
-    svg += `<text class="tick" x="${pad.l - 5}" y="${(yy + 4).toFixed(1)}" text-anchor="end">${esc(fmtTick(t))}</text>`;
+    svg += `<text class="tick" x="${pad.l - 5}" y="${(yy + 4).toFixed(1)}" text-anchor="end">${esc(label)}</text>`;
   });
   years.forEach((year, i) => {
     let y = pad.t + ih;

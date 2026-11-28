@@ -24,15 +24,15 @@ export async function render(root, route) {
     title: "Emissions, forest and energy",
     cards: ["co2-per-capita", "forest-area", "renewable-energy", "protected-areas"].map((id) => cardFrom(META[id], take(id))),
     charts: [
-      chart("CO2 emissions per capita", META["co2-per-capita"], co2, lineChart([{ name: "CO2 per capita", color: "#9b1c1c", points: co2 }], { highlightLast: true })),
-      chart("Forest area", META["forest-area"], forest, lineChart([{ name: "Forest area", color: "#0e6e66", points: forest }], { highlightLast: true })),
-      chart("Renewable energy", META["renewable-energy"], renew, lineChart([{ name: "Renewable energy", color: "#8a5a12", points: renew }], { highlightLast: true })),
-      chart("Protected areas", META["protected-areas"], parks, lineChart([{ name: "Protected areas", color: "#1d6a9a", points: parks }], { highlightLast: true })),
+      chart("CO2 emissions per capita", META["co2-per-capita"], co2, lineChart([{ name: "CO2 per capita", color: "#9b1c1c", points: co2 }], { highlightLast: true, unit: META["co2-per-capita"].unit })),
+      chart("Forest area", META["forest-area"], forest, lineChart([{ name: "Forest area", color: "#0e6e66", points: forest }], { highlightLast: true, unit: "%" })),
+      chart("Renewable energy", META["renewable-energy"], renew, lineChart([{ name: "Renewable energy", color: "#8a5a12", points: renew }], { highlightLast: true, unit: "%" })),
+      chart("Protected areas", META["protected-areas"], parks, lineChart([{ name: "Protected areas", color: "#1d6a9a", points: parks }], { highlightLast: true, unit: "%" })),
     ],
     meaning,
   });
 }
 
 function chart(title, meta, points, svg) {
-  return { title, source: meta.source, url: meta.source_url, years: yearSpan(points), svg };
+  return { title, unit: meta.unit, source: meta.source, url: meta.source_url, years: yearSpan(points), svg };
 }
